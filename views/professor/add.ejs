@@ -1,0 +1,108 @@
+<%- include("../partials/header", { titulo: "Cadastro de Professores" }) %>
+
+<h2 class="mb-4">
+    <%= professor ? "Editar Professor" : "Cadastrar Professor" %>
+</h2>
+
+<% if (erro) { %>
+
+    <div class="alert alert-danger">
+        <%= erro %>
+    </div>
+
+<% } %>
+
+<div class="card">
+
+    <div class="card-body">
+
+        <form action="<%= acao %>" method="POST">
+
+            <div class="mb-3">
+
+                <label class="form-label">Nome completo</label>
+
+                <input
+                    type="text"
+                    name="nome"
+                    class="form-control"
+                    value="<%= professor ? professor.nome : '' %>"
+                    required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">CPF</label>
+
+                <input
+                    type="text"
+                    name="cpf"
+                    class="form-control"
+                    value="<%= professor ? professor.cpf : '' %>"
+                    placeholder="000.000.000-00"
+                    required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">E-mail</label>
+
+                <input
+                    type="email"
+                    name="email"
+                    class="form-control"
+                    value="<%= professor ? professor.email : '' %>"
+                    required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">Disciplina</label>
+
+                <input
+                    type="text"
+                    name="disciplina"
+                    class="form-control"
+                    value="<%= professor ? professor.disciplina : '' %>"
+                    required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">Situação</label>
+
+                <select name="ativo" class="form-select">
+
+                    <option value="true"
+                        <%= !professor || professor.ativo ? "selected" : "" %>>
+                        Ativo
+                    </option>
+
+                    <option value="false"
+                        <%= professor && !professor.ativo ? "selected" : "" %>>
+                        Inativo
+                    </option>
+
+                </select>
+
+            </div>
+
+            <button class="btn btn-primary">
+                Salvar
+            </button>
+
+            <a href="/professores" class="btn btn-secondary">
+                Voltar
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+<%- include("../partials/footer") %>

@@ -1,0 +1,116 @@
+<%- include("../partials/header", { titulo: "Cursos" }) %>
+
+<div class="d-flex justify-content-between mb-4">
+
+    <h2>Gerenciamento de Cursos</h2>
+
+    <a href="/cursos/novo" class="btn btn-primary">
+        + Novo Curso
+    </a>
+
+</div>
+
+<form action="/cursos" method="GET" class="mb-4">
+
+    <div class="input-group">
+
+        <input
+            type="text"
+            name="busca"
+            class="form-control"
+            placeholder="Pesquisar curso..."
+            value="<%= busca %>">
+
+        <button class="btn btn-outline-primary">
+            Pesquisar
+        </button>
+
+        <a href="/cursos" class="btn btn-outline-secondary">
+            Limpar
+        </a>
+
+    </div>
+
+</form>
+
+<div class="card">
+
+    <div class="card-body table-responsive">
+
+        <table class="table table-striped">
+
+            <thead class="table-primary">
+
+                <tr>
+                    <th>Nome</th>
+                    <th>Carga Horária</th>
+                    <th>Vagas</th>
+                    <th>Situação</th>
+                    <th>Ações</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <% cursos.forEach(curso => { %>
+
+                    <tr>
+
+                        <td><%= curso.nome %></td>
+
+                        <td><%= curso.cargaHoraria %> horas</td>
+
+                        <td><%= curso.vagas %></td>
+
+                        <td>
+                            <%= curso.ativo ? "Ativo" : "Inativo" %>
+                        </td>
+
+                        <td>
+
+                            <a
+                                href="/cursos/editar/<%= curso._id %>"
+                                class="btn btn-warning btn-sm">
+
+                                Editar
+
+                            </a>
+
+                            <form
+                                action="/cursos/excluir/<%= curso._id %>"
+                                method="POST"
+                                class="d-inline"
+                                onsubmit="return confirm('Deseja excluir este curso?')">
+
+                                <button class="btn btn-danger btn-sm">
+                                    Excluir
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                <% }) %>
+
+                <% if (cursos.length === 0) { %>
+
+                    <tr>
+                        <td colspan="5" class="text-center">
+                            Nenhum curso encontrado.
+                        </td>
+                    </tr>
+
+                <% } %>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<%- include("../partials/footer") %>

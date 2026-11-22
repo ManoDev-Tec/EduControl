@@ -1,0 +1,107 @@
+<%- include("../partials/header", { titulo: "Cadastro de Cursos" }) %>
+
+<h2 class="mb-4">
+    <%= curso ? "Editar Curso" : "Cadastrar Curso" %>
+</h2>
+
+<% if (erro) { %>
+
+    <div class="alert alert-danger">
+        <%= erro %>
+    </div>
+
+<% } %>
+
+<div class="card">
+
+    <div class="card-body">
+
+        <form action="<%= acao %>" method="POST">
+
+            <div class="mb-3">
+
+                <label class="form-label">Nome do curso</label>
+
+                <input
+                    type="text"
+                    name="nome"
+                    class="form-control"
+                    value="<%= curso ? curso.nome : '' %>"
+                    required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">Carga horária</label>
+
+                <input
+                    type="number"
+                    name="cargaHoraria"
+                    class="form-control"
+                    min="1"
+                    value="<%= curso ? curso.cargaHoraria : '' %>"
+                    required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">Descrição</label>
+
+                <textarea
+                    name="descricao"
+                    class="form-control"
+                    rows="3"><%= curso ? curso.descricao : '' %></textarea>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">Quantidade de vagas</label>
+
+                <input
+                    type="number"
+                    name="vagas"
+                    class="form-control"
+                    min="1"
+                    value="<%= curso ? curso.vagas : '' %>"
+                    required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">Situação</label>
+
+                <select name="ativo" class="form-select">
+
+                    <option value="true"
+                        <%= !curso || curso.ativo ? "selected" : "" %>>
+                        Ativo
+                    </option>
+
+                    <option value="false"
+                        <%= curso && !curso.ativo ? "selected" : "" %>>
+                        Inativo
+                    </option>
+
+                </select>
+
+            </div>
+
+            <button class="btn btn-primary">
+                Salvar
+            </button>
+
+            <a href="/cursos" class="btn btn-secondary">
+                Voltar
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+<%- include("../partials/footer") %>

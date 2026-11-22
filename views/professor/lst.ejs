@@ -1,0 +1,118 @@
+<%- include("../partials/header", { titulo: "Professores" }) %>
+
+<div class="d-flex justify-content-between mb-4">
+
+    <h2>Gerenciamento de Professores</h2>
+
+    <a href="/professores/novo" class="btn btn-primary">
+        + Novo Professor
+    </a>
+
+</div>
+
+<form action="/professores" method="GET" class="mb-4">
+
+    <div class="input-group">
+
+        <input
+            type="text"
+            name="busca"
+            class="form-control"
+            placeholder="Pesquisar por nome ou disciplina..."
+            value="<%= busca %>">
+
+        <button class="btn btn-outline-primary">
+            Pesquisar
+        </button>
+
+        <a href="/professores" class="btn btn-outline-secondary">
+            Limpar
+        </a>
+
+    </div>
+
+</form>
+
+<div class="card">
+
+    <div class="card-body table-responsive">
+
+        <table class="table table-striped">
+
+            <thead class="table-primary">
+
+                <tr>
+                    <th>Nome</th>
+                    <th>Disciplina</th>
+                    <th>E-mail</th>
+                    <th>Situação</th>
+                    <th>Ações</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <% professores.forEach(professor => { %>
+
+                    <tr>
+
+                        <td><%= professor.nome %></td>
+
+                        <td><%= professor.disciplina %></td>
+
+                        <td><%= professor.email %></td>
+
+                        <td>
+
+                            <%= professor.ativo ? "Ativo" : "Inativo" %>
+
+                        </td>
+
+                        <td>
+
+                            <a
+                                href="/professores/editar/<%= professor._id %>"
+                                class="btn btn-warning btn-sm">
+
+                                Editar
+
+                            </a>
+
+                            <form
+                                action="/professores/excluir/<%= professor._id %>"
+                                method="POST"
+                                class="d-inline"
+                                onsubmit="return confirm('Deseja excluir este professor?')">
+
+                                <button class="btn btn-danger btn-sm">
+                                    Excluir
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                <% }) %>
+
+                <% if (professores.length === 0) { %>
+
+                    <tr>
+                        <td colspan="5" class="text-center">
+                            Nenhum professor encontrado.
+                        </td>
+                    </tr>
+
+                <% } %>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<%- include("../partials/footer") %>

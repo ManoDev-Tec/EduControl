@@ -1,0 +1,88 @@
+<%- include("partials/header", { titulo: "Dashboard" }) %>
+
+<h2 class="mb-4">Painel Administrativo</h2>
+
+<p class="text-muted">
+    Bem-vindo ao sistema de gerenciamento escolar EduControl.
+</p>
+
+ <!-- Informações do grupo -->
+<div class="alert alert-info">
+    <p class="mb-1"><strong>Integrantes do grupo:</strong></p>
+    <p class="mb-1">
+     Cleison Oliveira da Silveira, Edvam Turcatto, Giseli de Jesus Reis, Tiago Gustavo Waide
+    </p>
+    <p class="mb-0"><strong>Polo:</strong> Sobradinho</p>
+</div>
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+
+        <div class="card dashboard-card border-primary">
+
+            <div class="card-body">
+
+                <h5>Alunos cadastrados</h5>
+
+                <h2 class="text-primary">
+                    <%= alunos %>
+                </h2>
+
+                <a href="/alunos" class="btn btn-primary">
+                    Gerenciar alunos
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card dashboard-card border-success">
+
+            <div class="card-body">
+
+                <h5>Professores cadastrados</h5>
+
+                <h2 class="text-success">
+                    <%= professores %>
+                </h2>
+
+                <a href="/professores" class="btn btn-success">
+                    Gerenciar professores
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card dashboard-card border-warning">
+
+            <div class="card-body">
+
+                <h5>Cursos cadastrados</h5>
+
+                <h2 class="text-warning">
+                    <%= cursos %>
+                </h2>
+
+                <a href="/cursos" class="btn btn-warning">
+                    Gerenciar cursos
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<%- include("partials/footer") %>

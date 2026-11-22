@@ -1,0 +1,61 @@
+body {
+    background-color: #f4f6f9;
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.navbar-brand {
+    font-size: 23px;
+}
+
+h2 {
+    color: #243b55;
+    font-weight: bold;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+
+.dashboard-card {
+    border-left: 5px solid;
+    min-height: 170px;
+}
+
+.dashboard-card h2 {
+    font-size: 35px;
+    margin: 15px 0;
+}
+
+.table {
+    vertical-align: middle;
+}
+
+.btn {
+    border-radius: 5px;
+}
+
+footer {
+    margin-top: 50px;
+}
+
+@media (max-width: 768px) {
+
+    h2 {
+        font-size: 21px;
+    }
+
+    .table {
+        font-size: 13px;
+    }
+
+    .btn-sm {
+        margin-bottom: 4px;
+    }
+
+}

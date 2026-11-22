@@ -1,0 +1,107 @@
+<%- include("../partials/header", { titulo: "Cadastro de Alunos" }) %>
+
+<h2 class="mb-4">
+    <%= aluno ? "Editar Aluno" : "Cadastrar Aluno" %>
+</h2>
+
+<% if (erro) { %>
+
+    <div class="alert alert-danger">
+        <%= erro %>
+    </div>
+
+<% } %>
+
+<div class="card">
+
+    <div class="card-body">
+
+        <form action="<%= acao %>" method="POST">
+
+            <div class="mb-3">
+
+                <label class="form-label">Nome completo</label>
+
+                <input
+                    type="text"
+                    name="nome"
+                    class="form-control"
+                    value="<%= aluno ? aluno.nome : '' %>"
+                    required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">Matrícula</label>
+
+                <input
+                    type="text"
+                    name="matricula"
+                    class="form-control"
+                    value="<%= aluno ? aluno.matricula : '' %>"
+                    required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">E-mail</label>
+
+                <input
+                    type="email"
+                    name="email"
+                    class="form-control"
+                    value="<%= aluno ? aluno.email : '' %>"
+                    required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">Data de nascimento</label>
+
+                <input
+                    type="date"
+                    name="dataNascimento"
+                    class="form-control"
+                    value="<%= aluno && aluno.dataNascimento ? new Date(aluno.dataNascimento).toISOString().slice(0,10) : '' %>"
+                    required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">Situação</label>
+
+                <select name="ativo" class="form-select">
+
+                    <option value="true"
+                        <%= !aluno || aluno.ativo ? "selected" : "" %>>
+                        Ativo
+                    </option>
+
+                    <option value="false"
+                        <%= aluno && !aluno.ativo ? "selected" : "" %>>
+                        Inativo
+                    </option>
+
+                </select>
+
+            </div>
+
+            <button class="btn btn-primary">
+                Salvar
+            </button>
+
+            <a href="/alunos" class="btn btn-secondary">
+                Voltar
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+<%- include("../partials/footer") %>
